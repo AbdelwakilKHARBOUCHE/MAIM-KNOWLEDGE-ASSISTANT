@@ -220,6 +220,22 @@ flowchart TD
     P --> G
 ```
 
+
+## Application Screenshots
+
+### 1. Main Interface — Light Mode
+![MAIM Copilot Main Light Page](docs/screenshots/MAIM%20Copilot%20%E2%80%94%20By%20A35%20-%20Main%20Light%20Page.png)
+
+### 2. Dark Mode
+![MAIM Copilot Dark Mode](docs/screenshots/MAIM%20Copilot%20%E2%80%94%20By%20A35%20-%20Dark%20mode.png)
+
+### 3. PDF Upload
+![MAIM Copilot Upload File](docs/screenshots/MAIM%20Copilot%20%E2%80%94%20By%20A35%20-%20Upload%20file.png)
+
+### 4. BM25 vs FAISS Comparison
+![BM25 and FAISS Comparison](docs/screenshots/MAIM%20Copilot%20%E2%80%94%20By%20A35%20-%20Comparaison%20entre%20BM25%20et%20FAISS.png)
+
+
 ## Author
 
 **A35 — By Abdelwakil Kharbouche**
