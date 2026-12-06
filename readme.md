@@ -189,6 +189,37 @@ The project explores practical applications of:
 - LLM-based Question Answering
 - Retrieval Evaluation
 
+## System Architecture
+
+The MAIM Knowledge Assistant follows a Retrieval-Augmented Generation (RAG) architecture combining dense retrieval, sparse retrieval, rank fusion, neural reranking, and LLM-based answer generation.
+
+```mermaid
+flowchart TD
+    A["User Question"] --> B["Query Processing"]
+    B --> C["Query Expansion"]
+
+    C --> D["Dense Retrieval"]
+    C --> E["Sparse Retrieval"]
+
+    D --> F["FAISS Vector Search"]
+    E --> G["BM25 Keyword Search"]
+
+    F --> H["Reciprocal Rank Fusion (RRF)"]
+    G --> H
+
+    H --> I["BGE Cross-Encoder Reranker"]
+    I --> J["Context Builder"]
+    J --> K["LLM Answer Generation"]
+    K --> L["Citation Validation"]
+    L --> M["Answer + Sources"]
+
+    N["Academic PDF Documents"] --> O["PDF Ingestion"]
+    O --> P["Text Extraction & Chunking"]
+    P --> Q["Multilingual Embeddings"]
+    Q --> F
+    P --> G
+```
+
 ## Author
 
 **A35 — By Abdelwakil Kharbouche**
