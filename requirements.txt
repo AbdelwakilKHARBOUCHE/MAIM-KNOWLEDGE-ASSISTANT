@@ -1,0 +1,16 @@
+python-dotenv
+pydantic
+pydantic-settings
+openai
+fastapi
+uvicorn[standard]
+python-multipart
+pymupdf
+sentence-transformers
+faiss-cpu
+rank-bm25
+numpy
+streamlit
+requests
+pytest
+httpx

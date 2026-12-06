@@ -1,0 +1,212 @@
+[
+  {
+    "question": "What is the full title of MIT course 18.05?",
+    "expected_pages": [
+      1
+    ],
+    "expected_answer": "The course is titled Introduction to Probability and Statistics."
+  },
+  {
+    "question": "Which three items are listed in the agenda of the first lecture?",
+    "expected_pages": [
+      2
+    ],
+    "expected_answer": "The agenda lists introductions and class description, administrative matters, and an introduction to probability through sets and counting."
+  },
+  {
+    "question": "Where are the reading materials and problem sets made available to students?",
+    "expected_pages": [
+      3
+    ],
+    "expected_answer": "The MITx site contains reading materials, problem sets, lecture slides, and problems."
+  },
+  {
+    "question": "How is active learning organized before and during class?",
+    "expected_pages": [
+      4
+    ],
+    "expected_answer": "Before class, students complete readings and reading questions. In class, learning combines lectures and problem solving."
+  },
+  {
+    "question": "How are students organized for in-class group work, and what software is used for computation?",
+    "expected_pages": [
+      5
+    ],
+    "expected_answer": "Students work in groups of three, and R is used for computation, simulation, and visualization."
+  },
+  {
+    "question": "When are problem sets usually due, and where must students submit them?",
+    "expected_pages": [
+      6
+    ],
+    "expected_answer": "Problem sets are usually due on Mondays and must be submitted to Gradescope by 10 PM."
+  },
+  {
+    "question": "What is Piazza used for in the course?",
+    "expected_pages": [
+      3,7
+    ],
+    "expected_answer": "Piazza is a discussion forum where students can ask and answer questions, with teaching staff monitoring and responding."
+  },
+  {
+    "question": "What should students do before the next class?",
+    "expected_pages": [
+      9
+    ],
+    "expected_answer": "Students should familiarize themselves with MITx/18.05r, install R and RStudio, join the class Piazza, read class 1 notes, and complete the class 2 sequence and reading questions."
+  },
+  {
+    "question": "What is the difference between probability and statistics according to the lecture?",
+    "expected_pages": [
+      11
+    ],
+    "expected_answer": "Probability is presented as logically self-contained, based on rules for computing probabilities, with one correct answer. Statistics uses experimental data to make probability-based inferences and may have no single correct answer."
+  },
+  {
+    "question": "What is the structure of a one-pair poker hand?",
+    "expected_pages": [
+      13
+    ],
+    "expected_answer": "A one-pair hand contains two cards of the same rank and three remaining cards of three other ranks."
+  },
+  {
+    "question": "In the months example, what does the set L represent and what does the set R represent?",
+    "expected_pages": [
+      15
+    ],
+    "expected_answer": "L is the set of months with 31 days, while R is the set of months whose names contain the letter r."
+  },
+  {
+    "question": "How is the size of the Cartesian product of two finite sets calculated?",
+    "expected_pages": [
+      17
+    ],
+    "expected_answer": "The size of S × T is the product of the sizes of S and T: |S × T| = |S| · |T|."
+  },
+  {
+    "question": "State the inclusion-exclusion formula for two sets.",
+    "expected_pages": [
+      18
+    ],
+    "expected_answer": "The formula is |A ∪ B| = |A| + |B| − |A ∩ B|."
+  },
+  {
+    "question": "What is the rule of product illustrated by the shirts and pants example?",
+    "expected_pages": [
+      20
+    ],
+    "expected_answer": "The number of outfits is the number of shirt choices multiplied by the number of pants choices; with 3 shirts and 4 pants, there are 12 outfits."
+  },
+  {
+    "question": "What is the difference between permutations and combinations?",
+    "expected_pages": [
+      31
+    ],
+    "expected_answer": "Permutations are ordered lists, while combinations are subsets in which order does not matter. The lecture gives nPk = n!/(n−k)! and nCk = n!/(k!(n−k)!)."
+  },
+  {
+    "question": "Quel est le titre complet du cours MIT 18.05 ?",
+    "expected_pages": [
+      1
+    ],
+    "expected_answer": "Le cours s'intitule Introduction to Probability and Statistics."
+  },
+  {
+    "question": "Quels sont les trois points principaux de l'ordre du jour du premier cours ?",
+    "expected_pages": [
+      2
+    ],
+    "expected_answer": "L'ordre du jour comprend les présentations et la description du cours, les informations administratives, puis une introduction aux probabilités à travers les ensembles et le dénombrement."
+  },
+  {
+    "question": "Quel site contient les lectures, les feuilles d'exercices et les diapositives du cours ?",
+    "expected_pages": [
+      3
+    ],
+    "expected_answer": "Le site MITx contient les lectures, les problem sets, les diapositives de cours et les problèmes."
+  },
+  {
+    "question": "Que doivent faire les étudiants avant le cours dans le cadre de l'apprentissage actif ?",
+    "expected_pages": [
+      4
+    ],
+    "expected_answer": "Avant le cours, les étudiants doivent effectuer les lectures et répondre aux questions de lecture."
+  },
+  {
+    "question": "Comment se déroule le travail en groupe pendant les séances ?",
+    "expected_pages": [
+      5
+    ],
+    "expected_answer": "Les étudiants travaillent en groupes de trois et peuvent choisir leur propre groupe."
+  },
+  {
+    "question": "Comment les problem sets doivent-ils être remis et à quelle heure sont-ils généralement dus ?",
+    "expected_pages": [
+      6
+    ],
+    "expected_answer": "Les problem sets sont généralement dus le lundi et doivent être remis sur Gradescope avant 22 h."
+  },
+  {
+    "question": "À quoi sert le forum Piazza dans ce cours ?",
+    "expected_pages": [
+      3, 7
+    ],
+    "expected_answer": "Piazza est un forum de discussion permettant aux étudiants de poser et de répondre aux questions. L'équipe pédagogique surveille également le forum."
+  },
+  {
+    "question": "Quelles sont les tâches à effectuer avant le prochain cours ?",
+    "expected_pages": [
+      9
+    ],
+    "expected_answer": "Les étudiants doivent découvrir le site MITx/18.05r, installer R et RStudio, rejoindre le groupe Piazza, lire les notes du cours 1 et effectuer la séquence du cours 2 avec les questions de lecture."
+  },
+  {
+    "question": "Quelle différence le cours établit-il entre les probabilités et les statistiques ?",
+    "expected_pages": [
+      11
+    ],
+    "expected_answer": "Les probabilités sont présentées comme un domaine logiquement autonome avec des règles de calcul et une réponse correcte. Les statistiques utilisent des données expérimentales pour faire des inférences fondées sur les probabilités, sans nécessairement avoir une réponse unique."
+  },
+  {
+    "question": "Quelle est la composition d'une main de poker contenant une seule paire ?",
+    "expected_pages": [
+      13
+    ],
+    "expected_answer": "Une main avec une seule paire contient deux cartes de même rang et trois autres cartes de trois rangs différents."
+  },
+  {
+    "question": "Dans l'exemple des mois, que représentent les ensembles L et R ?",
+    "expected_pages": [
+      15
+    ],
+    "expected_answer": "L représente les mois qui ont 31 jours et R représente les mois dont le nom contient la lettre r."
+  },
+  {
+    "question": "Comment calcule-t-on la cardinalité du produit cartésien de deux ensembles finis ?",
+    "expected_pages": [
+      17
+    ],
+    "expected_answer": "La cardinalité de S × T est égale au produit des cardinalités de S et de T : |S × T| = |S| · |T|."
+  },
+  {
+    "question": "Quelle est la formule d'inclusion-exclusion pour deux ensembles ?",
+    "expected_pages": [
+      18
+    ],
+    "expected_answer": "La formule est |A ∪ B| = |A| + |B| − |A ∩ B|."
+  },
+  {
+    "question": "Comment fonctionne la règle du produit dans l'exemple des vêtements ?",
+    "expected_pages": [
+      20
+    ],
+    "expected_answer": "Le nombre de tenues est le nombre de choix de chemises multiplié par le nombre de choix de pantalons. Avec 3 chemises et 4 pantalons, on obtient 12 tenues."
+  },
+  {
+    "question": "Quelle est la différence entre une permutation et une combinaison ?",
+    "expected_pages": [
+      31
+    ],
+    "expected_answer": "Une permutation est une liste ordonnée, tandis qu'une combinaison est un sous-ensemble où l'ordre ne compte pas. Le cours donne nPk = n!/(n−k)! et nCk = n!/(k!(n−k)!)."
+  }
+]
