@@ -7,6 +7,8 @@ from app.rag.pipeline import RAGPipeline
 from app.api.routes.chat import router as chat_router
 from app.api.routes.documents import router as documents_router
 
+from app.api.routes.auth import router as auth_router
+
 PDF_PATH = "data/documents/mit18_05_s22_lec01.pdf"
 
 
@@ -33,7 +35,11 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan
 )
-
+app.include_router(
+    auth_router,
+    prefix="/api/v1/auth",
+    tags=["Authentication"]
+)
 
 app.include_router(
     chat_router,

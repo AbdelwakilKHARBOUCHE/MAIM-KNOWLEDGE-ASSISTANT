@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     apinex_api_key: str = ""
     apinex_base_url: str = "https://api.apinex.bond/v1"
     apinex_model: str = ""
+    database_url: str = ""
 
     model_config = SettingsConfigDict(
         env_file=".env",

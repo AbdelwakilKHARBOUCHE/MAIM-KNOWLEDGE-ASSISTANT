@@ -1,7 +1,7 @@
 """MAIM Copilot — By A35
 
 Streamlit front end for the MAIM RAG assistant (FastAPI + FAISS + BM25 + BGE).
-This file is UI only: every backend call goes through `APIClient`, unchanged.
+This file is UI only: every backend call goes through `APIClient` with per-session bearer authentication.
 
 Layout
 ------
@@ -15,7 +15,7 @@ depend on Streamlit's generated class names.
 """
 
 from html import escape
-
+import requests
 import streamlit as st
 
 from api_client import APIClient
@@ -440,8 +440,104 @@ for _key, _default in {
     "language": "auto",
     "pending_delete": None,
     "uploader_nonce": 0,  # bumping it resets the file uploader after a successful upload
+    "access_token": None,
+    "current_user": None,
+    "auth_mode": "Login",
 }.items():
     st.session_state.setdefault(_key, _default)
+
+# --------------------------------------------------
+# Authentication
+# --------------------------------------------------
+def clear_auth_state() -> None:
+    st.session_state.access_token = None
+    st.session_state.current_user = None
+    st.session_state.messages = []
+    st.session_state.pending_delete = None
+
+
+def render_auth_page() -> None:
+    """Render login and open registration before exposing the workspace."""
+    st.markdown(
+        """
+        <div class="hero" style="padding-top:2rem">
+          <div class="hero-mark">A35</div>
+          <div class="hero-pill">MAIM Knowledge Assistant — By A35</div>
+          <h1 class="hero-title">Welcome to MAIM Copilot</h1>
+          <div class="hero-subtitle">Sign in to research across your academic documents.</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    left, center, right = st.columns([1, 1.15, 1])
+    with center:
+        with st.container(border=True):
+            mode = st.radio(
+                "Account",
+                ["Login", "Register"],
+                horizontal=True,
+                key="auth_mode",
+            )
+            with st.form("authentication_form", clear_on_submit=False):
+                email = st.text_input("Email", placeholder="you@example.com")
+                password = st.text_input("Password", type="password", placeholder="Password")
+                if mode == "Register":
+                    confirm_password = st.text_input(
+                        "Confirm password", type="password", placeholder="Confirm password"
+                    )
+                else:
+                    confirm_password = None
+                submitted = st.form_submit_button(
+                    "Sign in" if mode == "Login" else "Create account",
+                    type="primary",
+                    use_container_width=True,
+                )
+    
+            if submitted:
+                if not email.strip() or not password:
+                    st.error("Please enter your email and password.")
+                elif mode == "Register" and password != confirm_password:
+                    st.error("The passwords do not match.")
+                elif mode == "Register" and len(password) < 12:
+                    st.error("Password must contain at least 12 characters.")
+                else:
+                    try:
+                        if mode == "Register":
+                            api.register(email=email.strip(), password=password)
+                            st.success("Account created. You can now sign in.")
+                            st.session_state.auth_mode = "Login"
+                            st.rerun()
+                        else:
+                            result = api.login(email=email.strip(), password=password)
+                            st.session_state.access_token = result["access_token"]
+                            st.session_state.current_user = result["user"]
+                            st.session_state.messages = []
+                            st.rerun()
+                    except requests.exceptions.HTTPError as error:
+                        detail = "Authentication request failed."
+                        try:
+                            detail = error.response.json().get("detail", detail)
+                        except Exception:
+                            pass
+                        st.error(str(detail))
+                    except Exception as error:
+                        st.error(f"Could not connect to the authentication service: {error}")
+
+
+# Validate an existing Streamlit session against the backend on each rerun.
+if st.session_state.access_token:
+    try:
+        st.session_state.current_user = api.get_current_user(
+            st.session_state.access_token
+        )
+    except Exception:
+        clear_auth_state()
+        st.warning("Your session has expired. Please sign in again.")
+
+if not st.session_state.access_token or not st.session_state.current_user:
+    render_auth_page()
+    st.stop()
+
 
 # --------------------------------------------------
 # Backend status
@@ -464,6 +560,16 @@ def render_sidebar() -> None:
             "</div></div>"
         )
         st.write("")
+        user = st.session_state.current_user or {}
+        st.caption(f"Signed in as {user.get('email', 'User')} · {user.get('role', 'user').title()}")
+        if st.button("Log out", key="logout_button", use_container_width=True):
+            try:
+                api.logout(st.session_state.access_token)
+            except Exception:
+                # Clear the local session even if the server session is already invalid.
+                pass
+            clear_auth_state()
+            st.rerun()
 
         if st.button("＋  New Research Thread", type="primary", use_container_width=True):
             st.session_state.messages = []
@@ -620,6 +726,7 @@ def render_chat() -> None:
                         response = api.ask_question(
                             question=question,
                             language=st.session_state.language,
+                            access_token=st.session_state.access_token,
                         )
                         result = response["data"]
                         st.session_state.messages.append({
@@ -657,6 +764,9 @@ def render_flash() -> None:
 
 
 def render_upload() -> None:
+    if (st.session_state.current_user or {}).get("role") != "admin":
+        return
+
     uploaded_file = st.file_uploader(
         "Drop PDFs or Browse",
         type=["pdf"],
@@ -673,7 +783,7 @@ def render_upload() -> None:
     if st.button("Upload and index PDF", type="primary", use_container_width=True):
         try:
             with st.spinner("Uploading PDF and rebuilding the knowledge index..."):
-                result = api.upload_document(uploaded_file)
+                result = api.upload_document(uploaded_file, access_token=st.session_state.access_token)
         except Exception as error:
             st.error(f"Upload or indexing failed: {error}")
             return
@@ -697,31 +807,32 @@ def render_document(index: int, document: dict) -> None:
             f'<div class="doc-meta">{size_mb:.2f} MB</div>'
             "</div></div>"
         )
-        if st.session_state.pending_delete == filename:
-            html(f'<div class="confirm-box">Delete <b>{esc(filename)}</b> from the knowledge base?</div>')
-            confirm_col, cancel_col = st.columns(2)
-            with confirm_col:
-                if st.button("Confirm", key=f"confirm_{index}", type="primary", use_container_width=True):
-                    try:
-                        api.delete_document(filename)
-                    except Exception as error:
-                        st.error(f"Delete failed: {error}")
-                    else:
+        if (st.session_state.current_user or {}).get("role") == "admin":
+            if st.session_state.pending_delete == filename:
+                html(f'<div class="confirm-box">Delete <b>{esc(filename)}</b> from the knowledge base?</div>')
+                confirm_col, cancel_col = st.columns(2)
+                with confirm_col:
+                    if st.button("Confirm", key=f"confirm_{index}", type="primary", use_container_width=True):
+                        try:
+                            api.delete_document(filename, access_token=st.session_state.access_token)
+                        except Exception as error:
+                            st.error(f"Delete failed: {error}")
+                        else:
+                            st.session_state.pending_delete = None
+                            st.session_state.flash = ("success", "Document deleted.")
+                            st.rerun()
+                with cancel_col:
+                    if st.button("Cancel", key=f"cancel_{index}", use_container_width=True):
                         st.session_state.pending_delete = None
-                        st.session_state.flash = ("success", "Document deleted.")
                         st.rerun()
-            with cancel_col:
-                if st.button("Cancel", key=f"cancel_{index}", use_container_width=True):
-                    st.session_state.pending_delete = None
-                    st.rerun()
-        elif st.button("Remove document", key=f"rm_{index}", use_container_width=True):
-            st.session_state.pending_delete = filename
-            st.rerun()
+            elif st.button("Remove document", key=f"rm_{index}", use_container_width=True):
+                st.session_state.pending_delete = filename
+                st.rerun()
 
 
 def render_corpus() -> None:
     try:
-        documents_response = api.list_documents()
+        documents_response = api.list_documents(access_token=st.session_state.access_token)
     except Exception as error:
         st.error(f"Could not load the knowledge base: {error}")
         return
@@ -736,8 +847,13 @@ def render_corpus() -> None:
         head_col, refresh_col = st.columns([3, 2], vertical_alignment="center")
         with head_col:
             html('<span class="layout-marker row-lead"></span>')
+            panel_title = (
+                "Corpus &amp; Upload"
+                if (st.session_state.current_user or {}).get("role") == "admin"
+                else "Knowledge Base"
+            )
             html(
-                '<div class="panel-title">Corpus &amp; Upload</div>'
+                f'<div class="panel-title">{panel_title}</div>'
                 + status_chip(backend_ready, "FAISS + BM25 ready", "Pipeline unavailable")
             )
         with refresh_col:
@@ -745,7 +861,10 @@ def render_corpus() -> None:
                 st.rerun()
 
         render_flash()
-        render_upload()
+        if (st.session_state.current_user or {}).get("role") == "admin":
+            render_upload()
+        else:
+            st.caption("Read-only access · Contact an administrator to add or remove PDFs.")
 
         html(
             '<div class="stats-grid">'
