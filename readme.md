@@ -245,7 +245,16 @@ Master's Student in Applied Mathematics for Machine Intelligence (MAIM).
 - GitHub: [AbdelwakilKHARBOUCHE](https://github.com/AbdelwakilKHARBOUCHE)
 - LinkedIn: [Abdelwakil Kharbouche](https://www.linkedin.com/in/abdelwakil-kharbouche-14b21b234/)
 - Portfolio: [A35 Portfolio](https://abdelwakil-kharbouche.vercel.app/)
+## Reviewers & Acknowledgements
 
+Special thanks to the following reviewers for their feedback, review, and support during the development of MAIM Knowledge Assistant:
+
+- Noeman HAJJI
+- Taha EL-ANSARY
+- Yassin EZAOUIBI
+- Youssef BELAI
+
+**Project Author:** A35 — Abdelwakil Kharbouche
 ---
 
 *Built as an academic AI engineering project — By A35.*
